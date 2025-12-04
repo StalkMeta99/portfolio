@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thet Naing Soe - Senior Data Analyst</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d12;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-panel {
+            background: rgba(20, 25, 40, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Grid Background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+
+        /* Animations */
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 0.8s ease-out forwards;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Syntax Highlighting Colors */
+        .token-keyword { color: #c678dd; font-weight: bold; }
+        .token-function { color: #61afef; }
+        .token-string { color: #98c379; }
+        .token-class { color: #e5c07b; }
+        .token-variable { color: #e06c75; }
+        .token-comment { color: #5c6370; font-style: italic; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e2e; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1; 
+        }
+
+        .nav-active {
+            background-color: #4f46e5;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.25);
+        }
+        
+        /* Line Number Styling */
+        .line-number {
+            color: #4b5563;
+            text-align: right;
+            user-select: none;
+            padding-right: 1rem;
+            min-width: 2.5rem;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Background Elements -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-grid">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#0d0d12] via-transparent to-[#0d0d12]"></div>
+        <div class="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-indigo-900/10 blur-[120px]"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[60%] h-[60%] rounded-full bg-blue-900/10 blur-[120px]"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-6">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center cursor-pointer group" onclick="scrollToSection('home')">
+                    <div class="w-10 h-10 bg-indigo-600/20 border border-indigo-500/30 rounded-lg flex items-center justify-center mr-3 group-hover:bg-indigo-600/30 transition-all">
+                        <i data-lucide="terminal" class="text-indigo-400 w-5 h-5"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white">
+                        Thet<span class="text-indigo-500">.Data</span>
+                    </span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex space-x-1 glass-panel p-1.5 rounded-full border border-white/5">
+                    <button onclick="scrollToSection('home')" class="nav-link px-5 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-target="home">Home</button>
+                    <button onclick="scrollToSection('institute')" class="nav-link px-5 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-target="institute">Institute</button>
+                    <button onclick="scrollToSection('skills')" class="nav-link px-5 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-target="skills">Skills</button>
+                    <button onclick="scrollToSection('projects')" class="nav-link px-5 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-target="projects">Projects</button>
+                    <button onclick="scrollToSection('education')" class="nav-link px-5 py-2 rounded-full text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-all" data-target="education">Education</button>
+                    <button onclick="scrollToSection('contact')" class="px-5 py-2 rounded-full text-sm font-medium bg-white text-slate-900 hover:bg-indigo-50 transition-all">Contact</button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="lg:hidden text-white cursor-pointer p-2 glass-panel rounded-lg" onclick="toggleMobileMenu()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-6 right-6 glass-panel rounded-xl p-4 flex flex-col space-y-2 lg:hidden">
+            <button onclick="scrollToSection('home')" class="py-3 text-center text-slate-300 hover:text-white">Home</button>
+            <button onclick="scrollToSection('institute')" class="py-3 text-center text-slate-300 hover:text-white">Institute</button>
+            <button onclick="scrollToSection('skills')" class="py-3 text-center text-slate-300 hover:text-white">Skills</button>
+            <button onclick="scrollToSection('projects')" class="py-3 text-center text-slate-300 hover:text-white">Projects</button>
+            <button onclick="scrollToSection('contact')" class="py-3 text-center font-bold text-indigo-400">Contact</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative z-10 pt-32 pb-16 px-6 max-w-7xl mx-auto min-h-screen flex flex-col justify-center">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+            
+            <!-- Left Column: Text -->
+            <div class="space-y-8 animate-fade-in-up">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 bg-green-500/10 border border-green-500/20 text-green-400 rounded-full text-xs font-mono tracking-wide">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </span>
+                    <span>OPEN FOR COLLABORATION</span>
+                </div>
+                
+                <!-- Profile Image -->
+                <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-2 border-indigo-500/50 shadow-[0_0_20px_rgba(99,102,241,0.3)] glass-panel p-1">
+                    <img src="Thet_Naing_Soe.webp" alt="Thet Naing Soe" class="w-full h-full object-cover rounded-full">
+                </div>
+
+                <div class="space-y-2">
+                    <h2 class="text-xl text-indigo-400 font-mono">Hello, I am</h2>
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+                        Thet Naing Soe
+                    </h1>
+                    <div class="h-12 flex items-center">
+                        <span class="text-xl md:text-2xl text-slate-400 font-light mr-3">I am a</span>
+                        <span id="role-typewriter" class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 border-r-2 border-indigo-400 pr-2 animate-pulse">
+                            Senior Data Analyst
+                        </span>
+                    </div>
+                </div>
+                
+                <p class="text-lg text-slate-400 max-w-xl leading-relaxed">
+                    A <span class="text-white font-medium">Senior Data Analyst & Scientist</span> bridging the gap between <span class="text-white font-medium">complex mathematical theory</span> and <span class="text-white font-medium">business strategy</span>. 
+                    Founder of <strong>Zero To Analyst Institute</strong>.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button onclick="scrollToSection('projects')" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition font-bold flex items-center shadow-lg shadow-indigo-600/20 group text-sm md:text-base">
+                        <i data-lucide="monitor" class="mr-2 w-4 h-4 group-hover:text-indigo-200 transition"></i>
+                        View Analysis
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="px-8 py-3 glass-panel text-white hover:bg-white/5 rounded-lg transition font-medium border border-white/10 text-sm md:text-base">
+                        Contact Me
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Realistic VS Code IDE -->
+            <div class="w-full lg:ml-auto transform transition-transform duration-500">
+                <div class="rounded-xl overflow-hidden shadow-2xl bg-[#1e1e2e] border border-slate-700 w-full max-w-lg mx-auto lg:mr-0">
+                    
+                    <!-- Title Bar -->
+                    <div class="bg-[#282c34] px-4 py-2 flex items-center justify-between border-b border-black/20">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-[#ff5f56]"></div>
+                            <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
+                            <div class="w-3 h-3 rounded-full bg-[#27c93f]"></div>
+                        </div>
+                        <div class="text-xs text-slate-400 font-sans">portfolio.py — ThetNaingSoe — VS Code</div>
+                        <div class="w-10"></div>
+                    </div>
+
+                    <div class="flex">
+                        <!-- Activity Bar (Left Sidebar) -->
+                        <div class="w-12 bg-[#333842] flex flex-col items-center py-4 space-y-4 border-r border-black/20 shrink-0">
+                            <i data-lucide="file-text" class="text-indigo-400 opacity-100 w-5 h-5"></i>
+                            <i data-lucide="search" class="text-slate-500 hover:text-slate-300 w-5 h-5"></i>
+                            <i data-lucide="git-branch" class="text-slate-500 hover:text-slate-300 w-5 h-5"></i>
+                            <div class="flex-grow"></div>
+                            <i data-lucide="settings" class="text-slate-500 hover:text-slate-300 w-5 h-5"></i>
+                        </div>
+
+                        <!-- Main Code Area -->
+                        <div class="flex-grow bg-[#21252b] relative flex flex-col">
+                            <!-- Tabs -->
+                            <div class="flex bg-[#21252b] border-b border-black/20 shrink-0">
+                                <div class="bg-[#282c34] px-4 py-2 text-xs text-indigo-300 flex items-center border-t-2 border-indigo-500">
+                                    <span class="mr-2">📝</span> portfolio.py 
+                                    <i data-lucide="x" class="ml-2 w-3 h-3 text-slate-500 hover:text-white cursor-pointer"></i>
+                                </div>
+                                <div class="px-4 py-2 text-xs text-slate-500 flex items-center hover:bg-[#2c313a] cursor-pointer">
+                                    <span class="mr-2">📊</span> data_analysis.ipynb
+                                </div>
+                            </div>
+
+                            <!-- Code Content Container -->
+                            <div class="p-0 font-mono text-xs md:text-sm leading-relaxed overflow-y-auto overflow-x-hidden h-[300px]" id="code-scroll-area">
+                                <div id="code-terminal" class="py-4"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Status Bar -->
+                    <div class="bg-[#21252b] px-3 py-1 text-[10px] text-slate-400 flex justify-between border-t border-black/20 font-sans">
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center hover:text-white cursor-pointer"><i data-lucide="git-branch" class="mr-1 w-3 h-3"></i> master*</div>
+                            <div class="flex items-center hover:text-white cursor-pointer"><i data-lucide="x" class="mr-1 w-3 h-3"></i> 0</div>
+                            <div class="flex items-center hover:text-white cursor-pointer"><span class="text-yellow-500 mr-1">⚠</span> 0</div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span id="line-count">Ln 1, Col 1</span>
+                            <span>UTF-8</span>
+                            <span>Python 3.9.7</span>
+                            <span class="text-indigo-400 hover:text-indigo-300 cursor-pointer">Prettier</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zero To Analyst Institute Section -->
+    <section id="institute" class="py-20 px-6 relative z-10 border-y border-white/5 bg-gradient-to-b from-indigo-950/20 to-transparent">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-12 gap-8">
+                <div class="lg:w-2/3">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 bg-indigo-500 text-white rounded-full text-[10px] uppercase tracking-wider font-bold mb-4 shadow-lg shadow-indigo-500/20">
+                        <i data-lucide="rocket" class="mr-1 w-3 h-3"></i> Founder & Instructor
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Zero To Analyst Institute</h2>
+                    <p class="text-slate-300 text-lg leading-relaxed border-l-4 border-indigo-500 pl-6 bg-gradient-to-r from-indigo-500/10 to-transparent py-2 rounded-r-lg">
+                        "To make data analysis easy, understandable, and less intimidating for everyone in Myanmar."
+                    </p>
+                </div>
+                <a href="https://zta2025mm.github.io/zero_to_analyst_institute/" target="_blank" class="px-6 py-3 bg-white text-indigo-900 hover:bg-indigo-50 rounded-lg font-bold transition flex items-center shadow-[0_0_20px_rgba(255,255,255,0.1)] group text-sm">
+                    Visit Institute <i data-lucide="external-link" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Cards -->
+                <div class="glass-panel p-6 rounded-xl hover:bg-white/5 transition-all duration-300 group">
+                    <div class="mb-4 p-2.5 rounded-lg bg-white/5 w-fit group-hover:scale-110 transition-transform text-blue-400">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Learn</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Master essential data analytics skills through practical, hands-on training.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl hover:bg-white/5 transition-all duration-300 group">
+                    <div class="mb-4 p-2.5 rounded-lg bg-white/5 w-fit group-hover:scale-110 transition-transform text-purple-400">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Apply</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Turn theory into action with strategic frameworks and custom dashboards.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl hover:bg-white/5 transition-all duration-300 group">
+                    <div class="mb-4 p-2.5 rounded-lg bg-white/5 w-fit group-hover:scale-110 transition-transform text-emerald-400">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Lead</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Drive organizational success by making confident, evidence-based decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 px-6 bg-[#0d0d12]">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-white mb-4">Technical Arsenal</h2>
+                <p class="text-slate-400">My preferred stack for solving complex data problems.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" id="skills-container">
+                <!-- JS will render skills here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 max-w-7xl mx-auto border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <h2 class="text-3xl font-bold text-white mb-2">Selected Works</h2>
+                <p class="text-slate-400">Professional analysis and engineering projects.</p>
+            </div>
+            <div class="flex space-x-2 mt-6 md:mt-0 glass-panel p-1 rounded-lg" id="project-filters">
+                <button onclick="filterProjects('All')" class="filter-btn bg-indigo-600 text-white shadow-lg px-4 py-2 rounded-md text-xs font-medium transition-all" data-filter="All">All</button>
+                <button onclick="filterProjects('Machine Learning')" class="filter-btn text-slate-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-md text-xs font-medium transition-all" data-filter="Machine Learning">Machine Learning</button>
+                <button onclick="filterProjects('Analytics')" class="filter-btn text-slate-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-md text-xs font-medium transition-all" data-filter="Analytics">Analytics</button>
+                <button onclick="filterProjects('Math Modeling')" class="filter-btn text-slate-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded-md text-xs font-medium transition-all" data-filter="Math Modeling">Math Modeling</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6" id="projects-container">
+            <!-- JS will render projects here -->
+        </div>
+    </section>
+
+    <!-- Education Timeline -->
+    <section id="education" class="py-24 px-6 bg-[#0d0d12] border-y border-white/5">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white">Career & Education</h2>
+                <div class="h-1 w-20 bg-indigo-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+            
+            <div class="relative border-l border-indigo-500/30 ml-3 md:ml-0 space-y-12">
+                <!-- Item 1 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:w-1/2 md:ml-auto md:pl-12 relative group">
+                        <div class="absolute left-[-5px] md:left-[-6px] top-6 w-3 h-3 bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.5)]"></div>
+                        <div class="glass-panel p-6 rounded-xl hover:border-indigo-500/50 transition duration-300">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-lg font-bold text-white">B.Sc Mathematics</h3>
+                                <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded">2019 - 2025</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4 flex items-center"><i data-lucide="graduation-cap" class="w-4 h-4 mr-2"></i> University of Mandalay</p>
+                            <p class="text-slate-500 text-sm leading-relaxed">Specialized in Matrices, Calculus, and Probability Theories. Foundation for algorithmic thinking.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:w-1/2 md:mr-auto md:pr-12 md:text-right relative group">
+                        <div class="absolute left-[-5px] md:left-auto md:right-[-6px] top-6 w-3 h-3 bg-purple-500 rounded-full shadow-[0_0_10px_rgba(168,85,247,0.5)]"></div>
+                        <div class="glass-panel p-6 rounded-xl hover:border-purple-500/50 transition duration-300">
+                            <div class="flex flex-col md:flex-row-reverse justify-between items-start md:items-center mb-2">
+                                <h3 class="text-lg font-bold text-white">Analyst Builder Cert.</h3>
+                                <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-2 py-1 rounded mb-2 md:mb-0">2024</span>
+                            </div>
+                            <p class="text-slate-400 text-sm mb-4 flex items-center md:justify-end"><i data-lucide="award" class="w-4 h-4 mr-2 md:ml-2 md:mr-0"></i> Professional Data Engineering</p>
+                            <p class="text-slate-500 text-sm leading-relaxed">Advanced curriculum covering SQL optimization, Python for Data Science, and cloud deployment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section id="contact" class="py-24 px-6 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="inline-block p-4 rounded-full bg-indigo-500/10 mb-6 animate-pulse">
+                <i data-lucide="mail" class="text-indigo-400 w-8 h-8"></i>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Let's Analyze The Future</h2>
+            <p class="text-lg text-slate-400 mb-10 max-w-2xl mx-auto">Open for collaborations, speaking engagements, and complex problem-solving.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="mailto:thetnaingsoe8994@gmail.com" class="px-8 py-3 bg-white text-indigo-950 font-bold rounded-lg hover:bg-indigo-50 transition shadow-lg shadow-white/10 flex items-center justify-center">
+                    thetnaingsoe8994@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/thet-naing-soe-71a30333a/" class="px-8 py-3 glass-panel text-white font-bold rounded-lg hover:bg-white/10 transition flex items-center justify-center border border-white/10">
+                    <i data-lucide="linkedin" class="mr-2 w-5 h-5"></i> LinkedIn
+                </a>
+            </div>
+
+            <div class="mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+                <p class="mb-4 md:mb-0">© 2024 Thet Naing Soe. <span class="text-indigo-500">System.exit(0)</span></p>
+                <div class="flex space-x-6">
+                <a href="https://github.com/StalkMeta99" class="px-8 py-3 glass-panel text-white font-bold rounded-lg hover:bg-white/10 transition flex items-center justify-center border border-white/10">
+                    <i data-lucide="github" class="hover:text-white cursor-pointer transition w-5 h-5"></i></a>
+                <a href="https://zta2025mm.github.io/zero_to_analyst_institute/" class="px-8 py-3 glass-panel text-white font-bold rounded-lg hover:bg-white/10 transition flex items-center justify-center border border-white/10">
+                    <i data-lucide="globe" class="hover:text-white cursor-pointer transition w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- Data ---
+        const skillsData = {
+            "Analysis & Science": { icon: "brain", color: "text-indigo-400", list: ["Python", "Pandas", "NumPy", "Scikit-Learn", "R", "Statistical Modeling"] },
+            "Engineering & Cloud": { icon: "cloud", color: "text-blue-400", list: ["SQL (Advanced)", "AWS Glue", "Azure", "Git", "ETL Pipelines", "Docker"] },
+            "Visualization": { icon: "layout", color: "text-purple-400", list: ["Tableau", "Power BI", "Excel (Advanced)", "Seaborn", "Storytelling"] },
+            "Math & Logic": { icon: "sigma", color: "text-emerald-400", list: ["Linear Algebra", "Calculus", "Probability", "Markov Chains", "Game Theory"] }
+        };
+
+        const projectsData = [
+            {
+                title: "Sales Prediction Engine",
+                category: "Machine Learning",
+                icon: "bar-chart-2",
+                color: "text-blue-400",
+                desc: "Time-series forecasting model using ARIMA and Prophet to predict quarterly sales, achieving 92% accuracy.",
+                tech: ["Python", "Pandas", "Scikit-Learn"],
+                status: "In Progess"
+            },
+            {
+                title: "Healthcare Analyst Project",
+                category: "Advanced Analytics",
+                icon: "users",
+                color: "text-purple-400",
+                desc: "covering patients, treatments, costs, and outcomes, in order to derive insights and support data-driven decision making in healthcare.",
+                tech: ["R", "Tableau", "SQL"],
+                status: "Completed"
+            },
+            {
+                title: "Markov Chain Sim",
+                category: "Math Modeling",
+                icon: "sigma",
+                color: "text-emerald-400",
+                desc: "Stochastic process modeling to simulate state transitions in supply chain logistics.",
+                tech: ["Python", "NumPy", "Matplotlib"],
+                status: "Research"
+            },
+            {
+                title: "Automated ETL Pipeline",
+                category: "Data Engineering",
+                icon: "database",
+                color: "text-orange-400",
+                desc: "Built a robust data pipeline processing 1M+ rows daily from raw logs to warehouse storage.",
+                tech: ["AWS Glue", "Python", "SQL"],
+                status: "In Progress"
+            }
+        ];
+
+        // --- Render Functions ---
+        function renderSkills() {
+            const container = document.getElementById('skills-container');
+            let html = '';
+            for (const [category, data] of Object.entries(skillsData)) {
+                html += `
+                <div class="glass-panel p-6 rounded-xl border border-white/5 hover:border-indigo-500/30 transition-colors">
+                    <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+                        <i data-lucide="${data.icon}" class="mr-2 w-4 h-4 ${data.color}"></i> ${category}
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.list.map(skill => `<span class="px-3 py-1.5 rounded-md bg-white/5 text-slate-200 text-xs font-medium border border-white/10 hover:bg-white/10 hover:border-white/20 transition cursor-default">${skill}</span>`).join('')}
+                    </div>
+                </div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        function renderProjects(filter = 'All') {
+            const container = document.getElementById('projects-container');
+            const filtered = filter === 'All' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter || (filter === 'Analytics' && p.category === 'Data Engineering'));
+            
+            let html = '';
+            filtered.forEach(p => {
+                const statusColor = (p.status === 'Live' || p.status === 'Completed') 
+                    ? 'border-green-500/30 text-green-400 bg-green-500/10' 
+                    : 'border-orange-500/30 text-orange-400 bg-orange-500/10';
+                
+                html += `
+                <div class="group glass-panel rounded-xl p-8 hover:border-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/0 to-indigo-500/0 group-hover:from-indigo-500/5 group-hover:to-purple-500/5 transition-all duration-500"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="p-2.5 bg-white/5 rounded-lg border border-white/10 group-hover:scale-110 transition-transform duration-300 ${p.color}">
+                                <i data-lucide="${p.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="px-2.5 py-1 rounded-full text-[10px] uppercase font-bold border ${statusColor}">${p.status}</span>
+                                <a href="#" class="text-slate-400 hover:text-white transition"><i data-lucide="external-link" class="w-4 h-4"></i></a>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3 group-hover:text-indigo-400 transition-colors">${p.title}</h3>
+                        <p class="text-slate-400 text-sm mb-6 leading-relaxed">${p.desc}</p>
+                        <div class="flex flex-wrap gap-2 pt-4 border-t border-white/5">
+                            ${p.tech.map(t => `<span class="text-[11px] font-mono text-indigo-300 bg-indigo-500/10 px-2 py-1 rounded border border-indigo-500/20">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        // --- Logic & Effects ---
+
+        // 1. Hero Typewriter for Roles
+        const roles = ["Senior Data Analyst", "Data Scientist", "Founder & Educator", "Business Intelligence Expert"];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typeSpeed = 100;
+        const deleteSpeed = 50;
+        const pauseTime = 2000;
+        const roleElement = document.getElementById('role-typewriter');
+
+        function typeRole() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                roleElement.textContent = currentRole.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                roleElement.textContent = currentRole.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentRole.length) {
+                setTimeout(() => isDeleting = true, pauseTime);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+
+            const speed = isDeleting ? deleteSpeed : typeSpeed;
+            setTimeout(typeRole, speed);
+        }
+        setTimeout(typeRole, 1000);
+
+        // 2. Terminal Code Typewriter - NEW VERSION with Line Numbers
+        const codeText = `import pandas as pd
+import numpy as np
+
+class SeniorAnalyst:
+    def __init__(self):
+        self.name = "Thet Naing Soe"
+        self.role = "Data Analyst & Scientist"
+        self.location = "Mandalay"
+    
+    def get_mission(self):
+        return {
+            "mission": "Demystify Data",
+            "focus": ["Insights", "Strategy"],
+            "status": "Ready to Solve"
+        }
+
+# Initialize Profile
+me = SeniorAnalyst()
+print(me.get_mission())`;
+
+        const codeContainer = document.getElementById('code-terminal');
+        const scrollArea = document.getElementById('code-scroll-area');
+        const lineCountElement = document.getElementById('line-count');
+        
+        let currentCode = "";
+        let codeIdx = 0;
+
+        function highlight(line) {
+            return line
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+        }
+
+        function typeCode() {
+            if (codeIdx < codeText.length) {
+                const char = codeText.charAt(codeIdx);
+                currentCode += char;
+                
+                // Generate HTML with line numbers
+                const lines = currentCode.split('\n');
+                let html = lines.map((line, i) => `
+                    <div class="flex">
+                        <span class="line-number text-xs">${i + 1}</span>
+                        <span class="whitespace-pre flex-grow text-xs md:text-sm">${highlight(line)}</span>
+                    </div>
+                `).join('');
+                
+                // Add blinking cursor to the last line
+                html = html.replace(/<\/span><\/div>$/, '<span class="inline-block w-2 h-4 bg-indigo-500 cursor-blink ml-1 align-middle"></span></span></div>');
+
+                codeContainer.innerHTML = html;
+                
+                // Update Status Bar
+                lineCountElement.innerText = `Ln ${lines.length}, Col ${lines[lines.length-1].length}`;
+
+                // Auto Scroll
+                scrollArea.scrollTop = scrollArea.scrollHeight;
+
+                codeIdx++;
+                setTimeout(typeCode, 20); // Typing speed
+            }
+        }
+        // Delay code typing slightly
+        setTimeout(typeCode, 1500);
+
+        // 3. Navbar Scroll Effect & ScrollSpy
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-panel', 'border-b', 'border-white/5', 'py-3');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('glass-panel', 'border-b', 'border-white/5', 'py-3');
+                navbar.classList.add('py-6');
+            }
+
+            // ScrollSpy
+            const sections = ['home', 'institute', 'skills', 'projects', 'education', 'contact'];
+            let current = '';
+            const scrollPosition = window.scrollY + 200;
+
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element && element.offsetTop <= scrollPosition && (element.offsetTop + element.offsetHeight) > scrollPosition) {
+                    current = section;
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('nav-active', 'bg-indigo-600', 'text-white');
+                if (link.getAttribute('data-target') === current) {
+                    link.classList.add('nav-active');
+                    link.classList.remove('text-slate-400', 'hover:bg-white/5');
+                } else {
+                    link.classList.add('text-slate-400', 'hover:bg-white/5');
+                }
+            });
+        });
+
+        // 4. Smooth Scrolling Function
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                const offset = 80;
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = el.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                document.getElementById('mobile-menu').classList.add('hidden');
+            }
+        }
+
+        // 5. Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 6. Project Filter Logic
+        function filterProjects(category) {
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg');
+                    btn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-white/10');
+                } else {
+                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg');
+                    btn.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-white/10');
+                }
+            });
+            renderProjects(category);
+        }
+
+        // --- Init ---
+        renderSkills();
+        renderProjects();
+
+    </script>
+</body>
+</html>
+
